@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#051331">
+  <meta name="description" content="Gira la esfera de Órbita y descubre cuánto falta para celebrar las grandes fechas del mundo.">
+  <title>Órbita · Fechas del mundo</title>
+  <link rel="icon" href="./orbit.svg">
+  <script type="module" crossorigin src="./assets/index-B4koTxl5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DLnQpeTs.css">
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <canvas id="effects" aria-hidden="true"></canvas>
+  <header>
+    <a class="brand" href="./" aria-label="Órbita, volver a la próxima fecha"><img src="./orbit.svg" alt="">Órbita</a>
+    <nav aria-label="Controles">
+      <button id="open" aria-haspopup="dialog" aria-label="Calendario"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Calendario</span></button>
+      <button id="sound" aria-label="Sonido" title="Sonido" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+      <button id="screen" aria-label="Pantalla completa" title="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="on" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <div class="heading" aria-live="polite"><h1></h1><time></time></div>
+    <button class="arrow" id="prev" aria-label="Fecha anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div id="stage">
+      <button id="globe" aria-label="Girar la esfera en 3D" title="Arrastra para girar o toca la esfera"></button>
+    </div>
+    <button class="arrow" id="next" aria-label="Fecha siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <section id="clock" role="timer" aria-label="Cuenta regresiva"></section>
+    <section id="finale" hidden role="status"><h2></h2><button id="replay">Volver a celebrar</button><button id="back">Volver al contador</button></section>
+  </main>
+  <dialog aria-labelledby="calTitle">
+    <div class="top"><h2 id="calTitle">Calendario</h2><button id="close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p id="summary"></p>
+    <div id="dates"></div>
+    <button id="preview"><svg viewBox="0 0 24 24"><path d="M12 3q0 9-9 9 9 0 9 9 0-9 9-9-9 0-9-9Z"/></svg> Probar la celebración</button>
+  </dialog>
+</body>
+</html>
