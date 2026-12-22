@@ -320,10 +320,17 @@ function centerpiece(p,type,glows){
   }
 }
 
+export {group,ball,box,cylinder,pipe,ring,plaque,star,parcel,heart,shiny,lit,soft,gold,snow,red,dark}
+
 export function sculpture(type){
-  const root=new T.Group(), batch=new T.Group(), glows=[]
+  const root=new T.Group(), glows=[]
   if(type==='christmas') christmas(root,glows)
   else centerpiece(root,type,glows)
+  return {batch:batchParts(root),glows}
+}
+
+export function batchParts(root){
+  const batch=new T.Group()
   root.updateMatrixWorld()
   const buckets=new Map()
   root.traverse(o=>{
@@ -344,5 +351,5 @@ export function sculpture(type){
     mesh.receiveShadow=m===soft
     batch.add(mesh)
   }
-  return {batch,glows}
+  return batch
 }

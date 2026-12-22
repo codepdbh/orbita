@@ -1,4 +1,5 @@
 import {calendar,remaining} from './dates.js'
+import {flatVisitors} from './fallback.js'
 import {sound,finale,resetEffects} from './effects.js'
 
 const $=selector=>document.querySelector(selector)
@@ -174,6 +175,7 @@ document.addEventListener('visibilitychange',tick)
 document.fonts.ready.then(fitTitle)
 
 function fallback(){
+  const exterior=flatVisitors($('#outside'),reduced)
   const image=new Image()
   image.alt=''
   globe.replaceChildren(image)
@@ -183,7 +185,7 @@ function fallback(){
     if(!reduced)image.animate([{transform:'rotate(0deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(5deg)'},{transform:'rotate(0deg)'}],{duration:560})
   }
   globe.onclick=spin
-  return {change(type){image.src='./models/'+type+'.webp'},spin}
+  return {change(type){exterior(type);image.src='./models/'+type+'.webp'},spin}
 }
 try{
   if(!window.WebGL2RenderingContext||!document.createElement('canvas').getContext('webgl2'))throw new Error('WebGL2')

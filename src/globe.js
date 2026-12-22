@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {sculpture} from './models.js'
+import {visitors} from './visitors.js'
 
 const tau=Math.PI*2
 const glass=new T.ShaderMaterial({
@@ -115,6 +116,7 @@ export function createGlobe(host,reduced){
   }
   flecks.setAttribute('position',new T.BufferAttribute(xyz,3))
   const texture=sparkleTexture()
+  const exterior=visitors(document.querySelector('#outside'),texture)
   const snow=new T.Points(flecks,new T.PointsMaterial({size:.035,map:texture,transparent:true,opacity:.96,depthWrite:false}))
   snow.renderOrder=2
   scene.add(snow)
@@ -129,6 +131,7 @@ export function createGlobe(host,reduced){
   new ResizeObserver(resize).observe(host)
   resize()
   function change(type){
+    exterior.change(type)
     if(model){
       scene.remove(model)
       model.traverse(o=>{if(o.isMesh)o.geometry.dispose()})
@@ -178,9 +181,11 @@ export function createGlobe(host,reduced){
   host.onclick=e=>{if(e.detail===0)spin()}
   function frame(t){
     requestAnimationFrame(frame)
-    if(!model||!active||(!dirty&&(reduced||t-last<32)))return
+    if(!model||!active||(!dirty&&t-last<32))return
     const dt=Math.min((t-last)/1000,.06)
     last=t
+    exterior.draw(dt,reduced)
+    if(!dirty&&reduced)return
     dirty=false
     shake=Math.max(0,shake-dt*.55)
     angle+=(target-angle)*(1-Math.exp(-dt*3.3))

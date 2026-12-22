@@ -41,7 +41,21 @@ svg {width:57%;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;st
 [aria-pressed=true] .off,[aria-pressed=false] .on {display:none}
 #open,#preview,#finale button {width:auto;gap:.55em;padding:0 1.2em;font-size:calc(.38 * var(--control))}
 #open svg,#preview svg {width:1.42em}
-main {height:100svh;min-height:340px;text-align:center;position:relative}
+main {height:100svh;min-height:320px;text-align:center;position:relative}
+#outside {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#outside canvas {display:block;width:100%;height:100%}
+footer {
+  position:relative;display:grid;justify-content:center;align-items:end;
+  height:clamp(22px,5.2svh,56px);margin-top:clamp(-56px,-5.2svh,-22px);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+footer a {
+  display:flex;align-items:center;gap:.36em;padding:0 12px;height:100%;
+  color:#d3def6;letter-spacing:.025em;font-size:clamp(11px,1.52svh,16px);
+  text-decoration:none;text-shadow:0 1px 5px #000;line-height:1;
+}
+footer strong {color:var(--gold);font-weight:800;letter-spacing:.08em}
+footer a:hover strong,footer a:focus-visible strong {text-decoration:underline;text-underline-offset:.24em}
 .heading {position:absolute;bottom:77.8%;left:0;right:0;text-shadow:0 3px 10px #010b20}
 h1 {font:400 var(--title,15svh)/.98 var(--serif);justify-content:center;letter-spacing:-.016em;gap:.25em;white-space:nowrap}
 h1:before,h1:after {
@@ -59,9 +73,9 @@ time:before,time:after {content:'';width:3em;height:2px;background:currentColor}
 #globe {position:absolute;inset:0;width:100%;height:100%;border:0;background:none;box-shadow:none;backdrop-filter:none;cursor:grab;touch-action:none;transform:none;border-radius:50%}
 #globe:active {cursor:grabbing}
 #globe canvas,#globe img {width:100%;height:100%;display:block;pointer-events:none}
-#clock,#finale {position:absolute;left:0;right:0;top:77.4%;justify-content:center}
-#clock {font-size:calc(10.4 * var(--clock));align-items:flex-start;perspective:1000px;--width:1em}
-#clock.wide {font-size:min(10.4svh,8.1vw)}
+#clock,#finale {position:absolute;left:0;right:0;top:77%;justify-content:center}
+#clock {font-size:calc(9.8 * var(--clock));align-items:flex-start;perspective:1000px;--width:1em}
+#clock.wide {font-size:min(9.8svh,8.1vw)}
 .digits {gap:.044em}
 .unit {position:relative}
 .label {display:block;font-size:.215em;letter-spacing:.3em;padding-left:.3em;margin-top:.52em;text-shadow:0 2px 5px #000}
@@ -110,25 +124,27 @@ dialog::backdrop {background:#01092091;backdrop-filter:blur(6px)}
   #sky {background-size:auto 100%}
   .heading {bottom:76%}
   #stage {top:50.5%}
-  #clock,#finale {top:79%}
+  #clock,#finale {top:77.8%}
   #prev {left:2vw} #next {right:2vw}
 }
 @media (max-aspect-ratio: 4/5) {
-  :root {--unit:min(1svh,1.57vw)}
-  #sky {height:calc((49svh + 26 * var(--unit)) / .738);background-size:auto 100%;background-position:16% center;mask-image:linear-gradient(black 86%,transparent)}
+  :root {--unit:min(.77svh,1.49vw)}
+  #sky {height:98svh;background-size:auto 100%;background-position:16% center;mask-image:linear-gradient(black 86%,transparent)}
   header {left:4vw;right:4vw}
   .brand {font-size:clamp(25px,7.6vw,40px)}
   nav {gap:2vw}
   #open {width:var(--control);padding:0}
   #open span {display:none}
   #open svg {width:56%}
-  .heading {bottom:calc(51% + 26 * var(--unit));padding:0 4vw 2svh}
-  #stage {top:49%}
+  .heading {bottom:79%;padding:0 4vw}
+  #stage {top:50%}
+  #outside {z-index:1}
   time {font-size:3.28vw;margin-top:.6em;letter-spacing:.19em}
   time:after,time:before {width:2em}
   .arrow {top:49%;width:clamp(34px,10vw,50px);border-width:1px}
   #prev {left:1vw} #next {right:1vw}
-  #clock,#finale {top:calc(49% + 26 * var(--unit) + 4svh)}
+  #clock,#finale {top:76%}
+  footer {height:calc(6svh + env(safe-area-inset-bottom));margin-top:calc(-6svh - env(safe-area-inset-bottom))}
   .label {font-size:max(8px,.245em);letter-spacing:.09em}
   .digit:before {width:4%}
   .digit:after {height:1px}
@@ -141,6 +157,9 @@ dialog::backdrop {background:#01092091;backdrop-filter:blur(6px)}
   #open span {display:none}
   .brand {font-size:25px}
   #finale h2 {font-size:5.3svh}
-  #finale button {height:32px}
+  #finale button {height:28px;margin-top:1svh}
+  #finale h2 {font-size:min(5.3svh,3.38vw)}
+  #clock,#clock.wide {font-size:8.9svh}
+  footer a {font-size:10px}
 }
 @media(prefers-reduced-motion:reduce) {* {animation:none!important;transition:none!important}}
