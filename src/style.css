@@ -44,6 +44,21 @@ svg {width:57%;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;st
 main {height:100svh;min-height:320px;text-align:center;position:relative}
 #outside {position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #outside canvas {display:block;width:100%;height:100%}
+#cat {
+  --size:min(25svh,17.5vw);
+  position:absolute;z-index:2;bottom:24.7%;left:max(24vw,calc(50% - 32svh));
+  width:var(--size);height:var(--size);translate:-50% 0;
+  background:none;border:0;box-shadow:none;backdrop-filter:none;
+  transform-origin:50% 100%;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#cat canvas {position:absolute;left:-25%;bottom:-8.45%;width:150%;height:150%;pointer-events:none}
+#cat.celebrating {transform:scale(1.1)}
+#cat svg {
+  position:absolute;top:3%;left:44%;width:13%;font-size:calc(var(--size) * .125);
+  opacity:0;fill:currentColor;stroke:#fff4d4;stroke-width:.9;
+  filter:drop-shadow(0 1px 4px #ff4f5580);pointer-events:none;
+}
 footer {
   position:relative;display:grid;justify-content:center;align-items:end;
   height:clamp(22px,5.2svh,56px);margin-top:clamp(-56px,-5.2svh,-22px);
@@ -128,6 +143,7 @@ dialog::backdrop {background:#01092091;backdrop-filter:blur(6px)}
   #prev {left:2vw} #next {right:2vw}
 }
 @media (max-aspect-ratio: 4/5) {
+  #cat {--size:min(17svh,32vw);left:22%;bottom:26%}
   :root {--unit:min(.77svh,1.49vw)}
   #sky {height:98svh;background-size:auto 100%;background-position:16% center;mask-image:linear-gradient(black 86%,transparent)}
   header {left:4vw;right:4vw}

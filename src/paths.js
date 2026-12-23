@@ -16,8 +16,14 @@ export function deerPath(i,t,w,h,portrait){
   const unit=height*(small?.665:i===1?.94:1)
   const gap=side>0?height*1.36:0
   const outer=w*.48-height*.82-gap
-  const inner=portrait?w*.11:Math.min(outer*.92,h*.25+height*.81)
-  const span=(outer-inner)/2
+  // Reserve the patch of snow beside the globe for the cat.
+  const catX=Math.max(.24*w,w*.5-.32*h)
+  const catWidth=Math.min(.25*h,.175*w)
+  const inner=portrait ? (i===0?-.071:.178)*w : i===0
+    ? w*.5-catX+catWidth*.61+height*.84
+    : Math.min(outer*.92,h*.25+height*.81)
+  const limit=portrait&&i===0?.016*w:outer
+  const span=(limit-inner)/2
   const center=w*.5+side*(inner+span)
   const pos=center+Math.sin(motion)*span+(small?gap:0)
   const heading=Math.cos(motion),left=heading<0
@@ -35,7 +41,10 @@ export function visitorPath(i,t,w,h,portrait){
   const depth=(row===0?.94:row===1?.59:.74)*(.93+.095*Math.cos(a))
   const horizontal=portrait ? [.148,.378,.263][row]+.051*Math.sin(a)
     : .302+.081*Math.sin(a)+.019*(row-1)
-  const x=w*(.5+side*horizontal)
+  let x=w*(.5+side*horizontal)
+  if(i===4){
+    x=portrait?w*(.513+.062*Math.sin(a)):w*(.114+.036*Math.sin(a))
+  }
   const y=h*(portrait?(row===2?.704:.262)+.008*Math.cos(a*1.3):.316+row*.151+.032*Math.sin(a*1.58))
   return {a,x,y,direction:side*Math.cos(a),s:size*depth}
 }

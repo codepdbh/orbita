@@ -1,6 +1,7 @@
 import {calendar,remaining} from './dates.js'
 import {flatVisitors} from './fallback.js'
 import {sound,finale,resetEffects} from './effects.js'
+import {startCat,setCatCelebration} from './cat.js'
 
 const $=selector=>document.querySelector(selector)
 const clock=$('#clock'), dialog=$('dialog'), globe=$('#globe')
@@ -64,6 +65,7 @@ function updateClock(values){
 }
 function celebrate(){
   celebrating=true
+  setCatCelebration(true)
   clock.hidden=true
   $('#finale').hidden=false
   $('#finale h2').textContent=selected.message
@@ -94,6 +96,7 @@ function tick(){
 }
 function select(entry){
   selected=entry
+  setCatCelebration(false)
   preview=celebrating=false
   previous=[]
   const winter=['christmas','year'].includes(entry.model)
@@ -169,6 +172,7 @@ window.addEventListener('keydown',e=>{
 })
 window.addEventListener('resize',fitTitle)
 refresh(new Date())
+startCat()
 select(list[0])
 setInterval(tick,250)
 document.addEventListener('visibilitychange',tick)
